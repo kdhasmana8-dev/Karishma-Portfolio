@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karishma Dhasmana | Flutter Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+
+body{
+background:linear-gradient(-45deg,#0f172a,#020617,#0b1220,#111827);
+background-size:400% 400%;
+animation:gradientBG 15s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Navbar */
+nav{
+position:fixed;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 70px;
+background:rgba(15,23,42,0.7);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#22c55e;
+}
+
+nav ul{display:flex;list-style:none;}
+nav ul li{margin-left:30px;}
+nav ul li a{text-decoration:none;color:white;font-weight:500;transition:.3s;}
+nav ul li a:hover{color:#22c55e;}
+
+/* Hero */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero h1{font-size:55px;margin-bottom:15px;}
+.hero span{color:#22c55e;}
+.hero p{font-size:22px;color:#cbd5e1;height:30px;margin-bottom:30px;}
+
+.btn{
+display:inline-block;
+background:#22c55e;
+padding:14px 28px;
+border-radius:30px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+box-shadow:0 0 20px rgba(34,197,94,0.6);
+}
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 30px rgba(34,197,94,1);
+}
+
+/* Sections */
+section{padding:110px 10%;}
+.title{text-align:center;font-size:40px;margin-bottom:60px;}
+.title::after{
+content:'';
+width:60px;
+height:3px;
+background:#22c55e;
+display:block;
+margin:15px auto;
+}
+
+.about{text-align:center;max-width:800px;margin:auto;color:#cbd5e1;line-height:1.8;font-size:18px;}
+
+/* Skills */
+.skill-bar{margin-bottom:25px;}
+.skill-bar h3{margin-bottom:8px;}
+.progress{
+background:#1f2937;
+border-radius:20px;
+overflow:hidden;
+}
+.progress div{
+height:10px;
+background:#22c55e;
+width:0;
+transition:1.5s;
+}
+
+/* Projects */
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+.project{
+position:relative;
+overflow:hidden;
+border-radius:15px;
+}
+.project img{
+width:100%;
+display:block;
+transition:.5s;
+}
+.project:hover img{transform:scale(1.1);}
+.overlay{
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+opacity:0;
+transition:.4s;
+}
+.project:hover .overlay{opacity:1;}
+.overlay a{
+margin-top:10px;
+padding:10px 20px;
+background:#22c55e;
+color:white;
+text-decoration:none;
+border-radius:20px;
+}
+
+/* Gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+.gallery img{
+width:100%;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+.gallery img:hover{transform:scale(1.05);}
+
+/* Image Popup */
+.popup{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+.popup img{max-width:90%;max-height:90%;}
+
+/* Contact Card */
+.contact-box{
+background:#111827;
+padding:40px;
+border-radius:20px;
+text-align:center;
+max-width:500px;
+margin:auto;
+box-shadow:0 0 25px rgba(34,197,94,0.3);
+}
+.social a{
+margin:0 12px;
+font-size:28px;
+color:white;
+transition:.3s;
+}
+.social a:hover{color:#22c55e;}
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+color:#94a3b8;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Karishma.</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Hello, I'm <span>Karishma Dhasmana</span></h1>
+<p id="typing"></p>
+<a href="#contact" class="btn">Contact Me</a>
+</div>
+</section>
+
+<section id="about">
+<h2 class="title">About Me</h2>
+<p class="about">
+Flutter Developer with experience building scalable mobile apps using Flutter, Dart & Firebase.
+Passionate about clean UI design and real-world problem solving.
+</p>
+</section>
+
+<section id="skills">
+<h2 class="title">Technical Skills</h2>
+
+<div class="skills">
+
+<div class="card"><i class="fa-brands fa-flutter"></i><h3>Flutter</h3></div>
+<div class="card"><i class="fa-solid fa-code"></i><h3>Dart Programming</h3></div>
+<div class="card"><i class="fa-solid fa-database"></i><h3>Firebase Firestore</h3></div>
+<div class="card"><i class="fa-solid fa-user-lock"></i><h3>Firebase Authentication</h3></div>
+<div class="card"><i class="fa-solid fa-cloud"></i><h3>REST API Integration</h3></div>
+<div class="card"><i class="fa-solid fa-mobile-screen"></i><h3>Responsive UI</h3></div>
+<div class="card"><i class="fa-solid fa-bug"></i><h3>Debugging & Bug Fixing</h3></div>
+<div class="card"><i class="fa-brands fa-git-alt"></i><h3>Git & GitHub</h3></div>
+<div class="card"><i class="fa-solid fa-upload"></i><h3>Play Store Deployment</h3></div>
+<div class="card"><i class="fa-solid fa-bell"></i><h3>Push Notifications</h3></div>
+<div class="card"><i class="fa-solid fa-camera"></i><h3>Camera & Image Picker</h3></div>
+<div class="card"><i class="fa-solid fa-chart-line"></i><h3>State Management</h3></div>
+<div class="card"><i class="fa-solid fa-wifi"></i><h3>Internet Connectivity Handling</h3></div>
+<div class="card"><i class="fa-solid fa-lock"></i><h3>Secure Local Storage</h3></div>
+<div class="card"><i class="fa-solid fa-palette"></i><h3>UI/UX Design</h3></div>
+<div class="card"><i class="fa-solid fa-gears"></i><h3>App Optimization</h3></div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2 class="title">Projects</h2>
+<div class="projects">
+
+<div class="project">
+<img src="fit.jpg">
+<div class="overlay">
+<h3>FitBite App</h3>
+<a href="#">View Code</a>
+</div>
+</div>
+
+<div class="project">
+<img src="car.jpg">
+<div class="overlay">
+<h3>SmartRoadCare</h3>
+<a href="#">View Code</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="title">Screenshots</h2>
+<div class="gallery">
+<img src="fitbite1.jpg" onclick="openPopup(this.src)">
+<img src="fitbite2.jpg" onclick="openPopup(this.src)">
+<img src="fitbite3.jpg" onclick="openPopup(this.src)">
+<img src="fitbite4.jpg" onclick="openPopup(this.src)">
+<img src="fitbite5.jpg" onclick="openPopup(this.src)">
+<img src="fitbite6.jpg" onclick="openPopup(this.src)">
+<img src="fitbite7.jpg" onclick="openPopup(this.src)">
+<img src="fitbite8.jpg" onclick="openPopup(this.src)">
+<img src="fitbite9.jpg" onclick="openPopup(this.src)">
+<img src="fitbite10.jpg" onclick="openPopup(this.src)">
+<img src="fitbite11.jpg" onclick="openPopup(this.src)">
+<img src="fitbite12.jpg" onclick="openPopup(this.src)">
+<img src="fitbite13.jpg" onclick="openPopup(this.src)">
+
+<img src="road.jpg" onclick="openPopup(this.src)">
+<img src="road1.jpg" onclick="openPopup(this.src)">
+<img src="road2.jpg" onclick="openPopup(this.src)">
+<img src="road3.jpg" onclick="openPopup(this.src)">
+<img src="road4.jpg" onclick="openPopup(this.src)">
+<img src="road5.jpg" onclick="openPopup(this.src)">
+<img src="road6.jpg" onclick="openPopup(this.src)">
+<img src="road7.jpg" onclick="openPopup(this.src)">
+<img src="road8.jpg" onclick="openPopup(this.src)">
+<img src="road9.jpg" onclick="openPopup(this.src)">
+<img src="road10.jpg" onclick="openPopup(this.src)">
+<img src="road11.jpg" onclick="openPopup(this.src)">
+<img src="road12.jpg" onclick="openPopup(this.src)">
+<img src="road13.jpg" onclick="openPopup(this.src)">
+<img src="road14.jpg" onclick="openPopup(this.src)">
+<img src="road15.jpg" onclick="openPopup(this.src)">
+<img src="road16.jpg" onclick="openPopup(this.src)">
+<img src="road17.jpg" onclick="openPopup(this.src)">
+<img src="road18.jpg" onclick="openPopup(this.src)">
+<
+
+</div>
+</section>
+
+<div class="popup" id="popup" onclick="closePopup()">
+<img id="popupImg">
+</div>
+
+<section id="contact">
+<h2 class="title">Contact</h2>
+<div class="contact-box">
+<p>Email: kdhasmana8@email.com</p>
+<p>Phone: +91 6398437144</p>
+<br>
+<div class="social">
+<a href="https://github.com/kdhasmana8-dev" target="_blank"><i class="fab fa-github"></i></a>
+<a href="https://www.linkedin.com/public-profile" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Karishma Dhasmana • Flutter Developer Portfolio
+</footer>
+
+<script>
+/* Typing Animation */
+const text="I am a Flutter Developer • Firebase Expert • UI Designer";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,60);
+}
+}
+typing();
+
+/* Image Popup */
+function openPopup(src){
+document.getElementById("popup").style.display="flex";
+document.getElementById("popupImg").src=src;
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
